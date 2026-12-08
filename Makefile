@@ -1,7 +1,7 @@
 CC      = gcc
 CFLAGS  = -std=c99 -Wall -Wextra -pedantic -g -ISha256/Sha256
 
-EXEC = main test1 test2
+EXEC = main test1 test2 phase5
 
 
 COMMON_OBJ = rsa_tools.o bezout.o int2char.o other_base64.o Sha256/Sha256/sha256.o Sha256/Sha256/sha256_utils.o
@@ -21,6 +21,9 @@ test1: test1.o phase1.o $(COMMON_OBJ)
 	$(CC) $(LDFLAGS) -o $@ $^ -lgmp
 
 test2: test2.o phase2.o phase1.o $(COMMON_OBJ)
+	$(CC) $(LDFLAGS) -o $@ $^ -lgmp
+
+phase5: phase5.o $(COMMON_OBJ)
 	$(CC) $(LDFLAGS) -o $@ $^ -lgmp
 
 %.o: %.c
